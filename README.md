@@ -18,7 +18,7 @@ This repository contains the source code for my personal portfolio website, buil
 
 ## Resume
 
-The latest resume is available [here](https://drive.google.com/file/d/1M9c8GWxgPglhBUTvAeRynwEHgBRuujD0/view?usp=drivesdk). The editable LaTeX source is maintained in `resume/Atharva_Garud_Resume.tex`.
+The latest resume is available [here](https://drive.google.com/file/d/1dzM8x07GfGCsmiBMp-WKM8xEhmW6sLNb/view?usp=sharing). The editable LaTeX source is maintained in `resume/Atharva_Garud_Resume.tex`.
 
 
 ## Tech Stack
