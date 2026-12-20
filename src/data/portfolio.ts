@@ -124,7 +124,15 @@ export const certifications: Certification[] = [
   { id: 'vertex', name: 'Prompt Design in Vertex AI', issuer: 'Google Cloud' },
   { id: 'mlops', name: 'MLOps on GCP', issuer: 'Google Cloud' },
   { id: 'agents', name: 'Generative AI Agents & Fine-Tuning LLMs', issuer: 'Generative AI' },
-  { id: 'btech', name: 'B.Tech in Information Technology', issuer: 'Pimpri Chinchwad College of Engineering, Pune · 2020–2024' },
+];
+
+export const education = [
+  {
+    id: 'btech',
+    degree: 'B.Tech, Information Technology',
+    institution: 'Pimpri Chinchwad College of Engineering, Pune',
+    period: '2020–2024',
+  },
 ];
 
 export const contactLinks: ContactLink[] = [
