@@ -94,7 +94,7 @@ export const Navbar: React.FC = () => {
               </motion.a>
             ))}
             <a
-              href="https://drive.google.com/file/d/1dzM8x07GfGCsmiBMp-WKM8xEhmW6sLNb/view?usp=sharing"
+              href="/Atharva_Garud_Resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMobileOpen(false)}
