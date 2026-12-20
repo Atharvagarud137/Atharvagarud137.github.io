@@ -93,10 +93,10 @@ export const projects: Project[] = [
   {
     id: 'payguard',
     num: '001',
-    title: 'PayGuard-AI — Payment Integration Reliability Lab',
+    title: 'PayGuard-AI – Payment Integration Reliability Lab',
     description:
       'Built a synthetic payment integration reliability-testing platform covering authorization, capture, settlement, refunds, transaction-state validation, idempotency, audit events, and decimal-based monetary handling. Implemented layered unit, API, and browser E2E automation using Pytest and Playwright with the Page Object Model, covering payment lifecycle, webhook reliability, and controlled concurrency scenarios. Verified the documented CI baseline of 278 Python unit/API tests and 7 dashboard E2E tests in GitHub Actions (run #170).',
-    tech: ['Python', 'FastAPI', 'PostgreSQL', 'Pytest', 'Playwright', 'React', 'Docker', 'GitHub Actions'],
+    tech: ['Python', 'FastAPI', 'PostgreSQL', 'Pytest', 'Playwright', 'React', 'Docker'],
     link: 'https://github.com/Atharvagarud137/PayGuard-AI',
   },
   {
