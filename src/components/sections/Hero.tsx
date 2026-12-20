@@ -67,7 +67,7 @@ export const Hero: React.FC = () => {
           initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: delays[3] }}
         >
-          SDET and Automation Engineer with 2+ years of experience designing high-volume payment transaction testing for global financial networks. Focused on Python, Playwright, Pytest, API validation, and reliable automation workflows.
+          ISTQB-certified SDET and Automation Engineer with 2+ years of experience in software testing and payment transaction validation across Mastercard, VISA, CUP, Diners Club, and JCB. Built automation and data-extraction workflows covering 30+ daily payment flow types, reducing validation and reporting time from 90 minutes to 30 minutes per flow. Additional experience developing RAG-based applications and LLM integrations using LangChain, ChromaDB, and FastAPI.
         </motion.p>
 
         <motion.div
@@ -82,7 +82,7 @@ export const Hero: React.FC = () => {
           <a href="#experience" onClick={(e) => scrollTo(e, '#experience')} style={{ ...styles.btnPrimary, width: isMobile ? '100%' : 'auto', textAlign: 'center' }}>
             View Experience
           </a>
-          <a href="https://drive.google.com/file/d/1dzM8x07GfGCsmiBMp-WKM8xEhmW6sLNb/view?usp=sharing" target="_blank" rel="noopener noreferrer" style={{ ...styles.btnSecondary, width: isMobile ? '100%' : 'auto', textAlign: 'center' }}>
+          <a href="/Atharva_Garud_Resume.pdf" target="_blank" rel="noopener noreferrer" style={{ ...styles.btnSecondary, width: isMobile ? '100%' : 'auto', textAlign: 'center' }}>
             ↗ View Resume
           </a>
           <a href="mailto:atharvag289@gmail.com" style={styles.btnGhost}>
@@ -126,7 +126,7 @@ const styles: Record<string, React.CSSProperties> = {
     fontFamily: 'var(--mono)', fontSize: '0.72rem', letterSpacing: '0.1em',
     textTransform: 'uppercase', color: 'var(--muted)', marginBottom: '1.75rem', marginTop: '0.75rem',
   },
-  desc: { fontSize: '1rem', color: 'var(--muted)', maxWidth: 480, lineHeight: 1.85 },
+  desc: { fontSize: '1rem', color: 'var(--muted)', maxWidth: 540, lineHeight: 1.85 },
   actions: { display: 'flex', gap: '0.85rem', flexWrap: 'wrap' },
   btnPrimary: {
     fontFamily: 'var(--mono)', fontSize: '0.72rem', letterSpacing: '0.1em',
