@@ -3,10 +3,10 @@ import type { Experience, Project, SkillGroup, Stat, Certification, ContactLink 
 export const stats: Stat[] = [
   { num: '2', suffix: '+', label: 'Years Experience' },
   { num: '90', suffix: '%+', label: 'Test Coverage' },
-  { num: '5', suffix: '', label: 'Critical Production Defects Isolated' },
-  { num: '67', suffix: '%', label: 'Faster Defect Reporting' },
-  { num: '30', suffix: '+', label: 'Payment Flows Validated Daily' },
-  { num: '98', suffix: '', label: 'PayGuard-AI Test Cases' },
+  { num: '5', suffix: '', label: 'Critical Production Defects Identified' },
+  { num: '67', suffix: '%', label: 'Faster Validation & Reporting' },
+  { num: '30', suffix: '+', label: 'Payment Flow Types Daily' },
+  { num: '278', suffix: '', label: 'PayGuard-AI Unit & API Tests' },
 ];
 
 export const experiences: Experience[] = [
@@ -17,9 +17,9 @@ export const experiences: Experience[] = [
     company: 'Worldline Global Services',
     location: 'Pune, India',
     bullets: [
-      'Architected and executed a transaction-validation automation workflow covering <strong>30+ daily payment flow types</strong> across VISA, Mastercard, CUP, Diners, and JCB, reducing bug detection and reporting time from 1.5 hours to 30 minutes per flow.',
-      'Engineered a custom <strong>GUI data-extraction framework</strong> that automated manual end-to-end transaction validation, saving 60 minutes per workflow cycle across 3 critical payment rails.',
-      'Maintained and executed a regression suite of <strong>30+ payment flows in HP ALM</strong>, recording pipeline-generated results per build cycle for traceability and audit readiness under PCI-DSS compliance.',
+      'Built and maintained a transaction-validation automation workflow covering <strong>30+ daily payment flow types</strong> across VISA, Mastercard, CUP, Diners Club, and JCB, reducing bug detection and reporting time from 90 minutes to 30 minutes per flow.',
+      'Developed a <strong>GUI- and Excel-based data-extraction framework</strong> that automated manual transaction-data collection across 3 critical payment rails, saving approximately 60 minutes per workflow cycle.',
+      'Executed and maintained a regression suite of <strong>30+ payment flows in HP ALM</strong>, recording pipeline-generated results for each build cycle to support traceability and audit readiness under PCI-DSS requirements.',
     ],
   },
   {
@@ -29,8 +29,7 @@ export const experiences: Experience[] = [
     company: 'Worldline Global Services',
     location: 'Pune, India',
     bullets: [
-      'Designed a transaction-validation framework for <strong>Mastercard and VISA processing flows</strong> (ESTEY project), scaling test coverage beyond 90% under PCI-DSS standards.',
-      'Isolated <strong>5 critical production defects</strong> through data-driven analysis.',
+      'Designed a data-driven transaction-validation framework for <strong>Mastercard and VISA processing flows</strong> (ESTEY project), achieving 90%+ test coverage and identifying 5 critical production defects while following PCI-DSS standards.',
     ],
   },
   {
@@ -40,8 +39,7 @@ export const experiences: Experience[] = [
     company: 'Worldline Global Services',
     location: 'Pune, India',
     bullets: [
-      'Accelerated payment-gateway validation across <strong>300+ functional, regression, and integration test cases</strong>.',
-      'Introduced systematic transaction-level log-analysis practices that laid the foundation for future automation pipelines.',
+      'Executed and analysed <strong>300+ functional, regression, and integration test cases</strong> for payment gateway validation, using transaction-level log analysis to investigate failures and support subsequent automation work.',
     ],
   },
 ];
@@ -57,23 +55,23 @@ export const skillGroups: SkillGroup[] = [
   {
     id: 'languages',
     index: '02',
-    category: 'Languages',
-    title: 'Programming',
-    skills: ['Python (Primary)', 'SQL', 'Java', 'JavaScript'],
+    category: 'Programming & Data',
+    title: 'Languages & Data Handling',
+    skills: ['Python', 'SQL', 'Java', 'JavaScript', 'Excel-based Data Processing'],
   },
   {
     id: 'testing',
     index: '03',
-    category: 'Testing',
+    category: 'Software Testing',
     title: 'Quality Engineering',
-    skills: ['API Testing', 'E2E Testing', 'Regression Testing', 'Shift-Left Testing', 'System Integration Testing', 'Risk-Based Testing'],
+    skills: ['Functional Testing', 'API Testing', 'Regression Testing', 'End-to-End Testing', 'System Integration Testing', 'Risk-Based Testing', 'Shift-Left Testing'],
   },
   {
     id: 'management',
     index: '04',
     category: 'Test Management',
     title: 'Test Operations & Compliance',
-    skills: ['HP ALM', 'Regression Execution', 'Audit Reporting', 'PCI-DSS Compliance'],
+    skills: ['HP ALM', 'Test Execution', 'Defect Analysis', 'Audit Reporting', 'PCI-DSS'],
   },
   {
     id: 'devops',
@@ -87,7 +85,7 @@ export const skillGroups: SkillGroup[] = [
     index: '06',
     category: 'AI & Backend',
     title: 'AI Engineering & APIs',
-    skills: ['RAG Pipelines', 'LangChain', 'ChromaDB', 'FastAPI', 'Prompt Engineering', 'GCP Vertex AI'],
+    skills: ['RAG', 'LangChain', 'ChromaDB', 'FastAPI', 'Prompt Engineering', 'Google Cloud Vertex AI'],
   },
 ];
 
@@ -95,10 +93,10 @@ export const projects: Project[] = [
   {
     id: 'payguard',
     num: '001',
-    title: 'PayGuard-AI — QA-Centric Payment Gateway',
+    title: 'PayGuard-AI — Payment Integration Reliability Lab',
     description:
-      'Built a payment gateway prototype covering card issuance, authorization, capture, settlement, refunds, transaction-state validation, idempotency, audit events, and monetary precision. Developed a layered unit, API, and E2E test architecture with 98 test cases, including Playwright + pytest browser automation using the Page Object Model.',
-    tech: ['Python', 'FastAPI', 'Pytest', 'Playwright', 'React', 'Docker', 'GitHub Actions'],
+      'Built a synthetic payment integration reliability-testing platform covering authorization, capture, settlement, refunds, transaction-state validation, idempotency, audit events, and decimal-based monetary handling. Implemented layered unit, API, and browser E2E automation using Pytest and Playwright with the Page Object Model, covering payment lifecycle, webhook reliability, and controlled concurrency scenarios. Verified the documented CI baseline of 278 Python unit/API tests and 7 dashboard E2E tests in GitHub Actions (run #170).',
+    tech: ['Python', 'FastAPI', 'PostgreSQL', 'Pytest', 'Playwright', 'React', 'Docker', 'GitHub Actions'],
     link: 'https://github.com/Atharvagarud137/PayGuard-AI',
   },
   {
@@ -106,16 +104,16 @@ export const projects: Project[] = [
     num: '002',
     title: 'Distributed System Health Monitor & Diagnostic Toolkit',
     description:
-      'Engineered a distributed transaction diagnostics toolkit that reconciles payment processor, ledger, and settlement records to detect timing lags, duplicate transactions, and rounding mismatches. Built a root-cause diagnostic engine with severity scoring, batch transaction analysis, automated Pytest coverage, Docker deployment, and GitHub Actions CI.',
-    tech: ['Python', 'FastAPI', 'Pytest', 'Docker', 'GitHub Actions', 'REST API'],
-    link: '',
+      'Developed a transaction-diagnostics toolkit that reconciles payment processor, ledger, and settlement records to detect timing lags, duplicate transactions, and rounding mismatches. Implemented root-cause diagnostics with severity and confidence scoring, batch analysis, automated tests, Docker support, and a GitHub Actions CI workflow.',
+    tech: ['Python', 'FastAPI', 'Pytest', 'Docker', 'GitHub Actions'],
+    link: 'https://github.com/Atharvagarud137/distributed-system-diagnostics',
   },
   {
     id: 'incident-intelligence',
     num: '003',
     title: 'AI Incident Intelligence Platform',
     description:
-      'Built an AI platform for DevOps/SRE teams that ingests operational logs, performs semantic vector search, and generates AI-powered root-cause analysis. Delivered 88 passing tests across unit, service, and API layers with Docker Compose orchestration and a Strategy Pattern provider abstraction for LLM switching.',
+      'Built an incident-analysis platform for DevOps/SRE workflows that ingests operational logs, retrieves relevant context through semantic vector search, and generates structured AI-assisted root-cause analysis. Implemented an interchangeable LLM-provider layer for Gemini and local Ollama, with PostgreSQL persistence, ChromaDB retrieval, Docker Compose orchestration, and automated tests.',
     tech: ['Python', 'FastAPI', 'RAG', 'LangChain', 'Gemini API', 'ChromaDB', 'PostgreSQL', 'Docker'],
     link: 'https://github.com/Atharvagarud137/ai-incident-intelligence-platform',
   },
@@ -124,8 +122,8 @@ export const projects: Project[] = [
 export const certifications: Certification[] = [
   { id: 'istqb', name: 'ISTQB Certified Tester — Foundation Level (CTFL)', issuer: 'ISTQB' },
   { id: 'vertex', name: 'Prompt Design in Vertex AI', issuer: 'Google Cloud' },
-  { id: 'mlops', name: 'MLOps on Google Cloud', issuer: 'Google Cloud' },
-  { id: 'agents', name: 'Generative AI Agents — Fine-Tuning LLMs', issuer: 'Generative AI' },
+  { id: 'mlops', name: 'MLOps on GCP', issuer: 'Google Cloud' },
+  { id: 'agents', name: 'Generative AI Agents & Fine-Tuning LLMs', issuer: 'Generative AI' },
   { id: 'btech', name: 'B.Tech in Information Technology', issuer: 'Pimpri Chinchwad College of Engineering, Pune · 2020–2024' },
 ];
 
