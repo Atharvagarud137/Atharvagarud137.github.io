@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { SectionHeader } from '../ui/SectionHeader';
 import { useScrollReveal } from '../../hooks/useScrollReveal';
 import { useIsMobile } from '../../hooks/useMediaQuery';
-import { certifications } from '../../data/portfolio';
+import { certifications, education } from '../../data/portfolio';
 import type { Certification } from '../../types';
 
 const StarIcon = () => (
@@ -37,7 +37,19 @@ export const Certifications: React.FC = () => {
   const isMobile = useIsMobile();
   return (
     <section id="certifications" style={{ ...styles.section, padding: isMobile ? '4rem 1.25rem' : '5.5rem 4rem' }}>
-      <SectionHeader num="05" title="Credentials" />
+      <SectionHeader num="05" title="Education & Certifications" />
+      <div style={styles.subheading}>Education</div>
+      <div style={styles.educationList}>
+        {education.map((item) => (
+          <div key={item.id} style={{ ...styles.educationItem, padding: isMobile ? '1rem' : '1.4rem 2rem' }}>
+            <div>
+              <div style={styles.name}>{item.degree}</div>
+              <div style={styles.issuerMobile}>{item.institution} · {item.period}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+      <div style={{ ...styles.subheading, marginTop: '2rem' }}>Certifications</div>
       <div style={styles.list}>
         {certifications.map((cert, i) => (
           <CertItem key={cert.id} cert={cert} index={i} isMobile={isMobile} />
@@ -49,10 +61,13 @@ export const Certifications: React.FC = () => {
 
 const styles: Record<string, React.CSSProperties> = {
   section: { background: 'var(--cream-dark)' },
+  subheading: { fontFamily: 'var(--mono)', fontSize: '0.68rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--gold)', margin: '1.25rem 0 0.75rem' },
+  educationList: { border: '1px solid var(--border)' },
+  educationItem: { background: 'var(--cream-dark)' },
   list: { display: 'flex', flexDirection: 'column' as const, border: '1px solid var(--border)' },
   item: { display: 'flex', alignItems: 'center', gap: '1rem', borderBottom: '1px solid var(--border)', transition: 'background 0.2s', cursor: 'default' },
   badge: { width: 36, height: 36, minWidth: 36, background: 'var(--navy)', display: 'flex', alignItems: 'center', justifyContent: 'center' },
   name: { fontFamily: 'var(--sans)', fontSize: '0.9rem', fontWeight: 500, color: 'var(--navy)', lineHeight: 1.4 },
   issuer: { fontFamily: 'var(--mono)', fontSize: '0.62rem', letterSpacing: '0.08em', textTransform: 'uppercase' as const, color: 'var(--muted)', whiteSpace: 'nowrap' as const },
-  issuerMobile: { fontFamily: 'var(--mono)', fontSize: '0.6rem', letterSpacing: '0.06em', textTransform: 'uppercase' as const, color: 'var(--muted)', marginTop: '0.2rem' },
+  issuerMobile: { fontFamily: 'var(--mono)', fontSize: '0.6rem', letterSpacing: '0.06em', textTransform: 'uppercase' as const, color: 'var(--muted)', marginTop: '0.2rem', lineHeight: 1.6 },
 };
