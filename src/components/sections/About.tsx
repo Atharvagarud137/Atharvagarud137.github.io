@@ -39,13 +39,13 @@ export const About: React.FC = () => {
           transition={{ duration: 0.6 }}
         >
           <p style={styles.para}>
-            I'm an <strong>SDET &amp; Automation Engineer</strong> at <strong>Worldline Global Services</strong>, with 2+ years of experience designing high-volume payment transaction testing for global financial networks including Mastercard, VISA, CUP, Diners, and JCB. I'm ISTQB Certified and hold a B.Tech in Information Technology from PCCOE, Pune.
+            I'm an <strong>ISTQB-certified SDET and Automation Engineer</strong> at <strong>Worldline Global Services</strong>, with 2+ years of experience in software testing and payment transaction validation across Mastercard, VISA, CUP, Diners Club, and JCB. I hold a B.Tech in Information Technology from Pimpri Chinchwad College of Engineering, Pune.
           </p>
           <p style={styles.para}>
-            My work focuses on <strong>Python-based automation, transaction validation, API and regression testing</strong>, and maintaining traceable test records under PCI-DSS requirements. Recent work includes automating 30+ daily payment flow types and reducing defect detection and reporting time from 1.5 hours to 30 minutes per flow.
+            My work focuses on <strong>Python, Playwright, Selenium WebDriver, Pytest, API testing, regression testing, and CI/CD</strong>, with test execution and reporting in PCI-DSS-regulated environments. I built workflows covering 30+ daily payment flow types, reducing validation and reporting time from 90 minutes to 30 minutes per flow.
           </p>
           <p style={styles.para}>
-            Outside my day-to-day role, I build QA-focused payment and diagnostic platforms, and explore AI-assisted incident analysis using RAG, vector search, and LLM integrations.
+            Alongside quality engineering, I develop <strong>RAG-based applications and LLM integrations</strong> using LangChain, ChromaDB, and FastAPI, including AI-assisted incident analysis and diagnostic tooling.
           </p>
         </motion.div>
 
