@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 const CHAPTERS = [
   { id: 'hero', label: 'Overview', short: '01' },
@@ -10,86 +10,64 @@ const CHAPTERS = [
   { id: 'contact', label: 'Contact', short: '07' },
 ];
 
+const WHEEL_ITEMS = CHAPTERS.map((chapter, index) => {
+  const angle = (index * 360) / CHAPTERS.length - 90;
+  const radians = (angle * Math.PI) / 180;
+  const radius = 108;
+  return { ...chapter, x: Math.cos(radians) * radius, y: Math.sin(radians) * radius };
+});
+
 export const ScrollFilmUI: React.FC = () => {
   const [active, setActive] = useState(0);
-  const [progress, setProgress] = useState(0);
   const [visible, setVisible] = useState(false);
+  const progressRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     let frame = 0;
+    let previousVisible = false;
+    let previousActive = -1;
     const update = () => {
-      cancelAnimationFrame(frame);
+      if (frame) return;
       frame = requestAnimationFrame(() => {
-        const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-        setProgress(Math.min(1, Math.max(0, window.scrollY / max)));
-        setVisible(window.scrollY > 220);
+        frame = 0;
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+        if (progressRef.current) progressRef.current.style.transform = 'scaleX(' + progress + ')';
+        const nextVisible = window.scrollY > 220;
+        if (nextVisible !== previousVisible) { previousVisible = nextVisible; setVisible(nextVisible); }
         const marker = window.innerHeight * 0.42;
-        let current = 0;
-        CHAPTERS.forEach((chapter, index) => {
-          const node = document.getElementById(chapter.id);
-          if (node && node.getBoundingClientRect().top <= marker) current = index;
-        });
-        setActive(current);
+        let nextActive = 0;
+        for (let index = 0; index < CHAPTERS.length; index += 1) {
+          const section = document.getElementById(CHAPTERS[index].id);
+          if (section && section.getBoundingClientRect().top <= marker) nextActive = index;
+        }
+        if (nextActive !== previousActive) { previousActive = nextActive; setActive(nextActive); }
       });
     };
     update();
     window.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener('scroll', update);
-      window.removeEventListener('resize', update);
-    };
+    return () => { if (frame) cancelAnimationFrame(frame); window.removeEventListener('scroll', update); window.removeEventListener('resize', update); };
   }, []);
 
   const jump = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({
-      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
-      block: 'start',
-    });
+    document.getElementById(id)?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
   };
-
-  const wheelItems = CHAPTERS.map((chapter, index) => {
-    const angle = (index - active) * (360 / CHAPTERS.length);
-    const radians = (angle * Math.PI) / 180;
-    const radius = 116;
-    return { ...chapter, index, x: Math.sin(radians) * radius, y: -Math.cos(radians) * radius };
-  });
 
   return (
     <>
-      <div className="scroll-film-progress" aria-hidden="true"><span style={{ transform: `scaleX(${progress})` }} /></div>
-      <aside className={`chapter-wheel ${visible ? 'chapter-wheel-visible' : ''}`} aria-label="Portfolio chapter navigation">
-        <div className="chapter-wheel-heading">
-          <span>PORTFOLIO / NAVIGATION</span>
-          <strong>{CHAPTERS[active].short}<i>/</i>07</strong>
-        </div>
+      <div className="scroll-film-progress" aria-hidden="true"><span ref={progressRef} /></div>
+      <aside className={'chapter-wheel ' + (visible ? 'chapter-wheel-visible' : '')} aria-label="Portfolio chapter navigation">
+        <div className="chapter-wheel-heading"><span>PORTFOLIO / CHAPTERS</span><strong>{CHAPTERS[active].short}<i>/</i>07</strong></div>
         <div className="chapter-wheel-stage">
-          <div className="chapter-wheel-orbit" aria-hidden="true" />
-          <div className="chapter-wheel-center" aria-live="polite">
-            <span>NOW VIEWING</span>
-            <strong>{CHAPTERS[active].label}</strong>
-            <small>{CHAPTERS[active].short} — 07</small>
-          </div>
-          {wheelItems.map((chapter) => {
-            const selected = active === chapter.index;
-            return (
-              <button
-                key={chapter.id}
-                type="button"
-                className={`chapter-wheel-node ${selected ? 'chapter-wheel-node-active' : ''}`}
-                style={{ '--wheel-x': `${chapter.x}px`, '--wheel-y': `${chapter.y}px` } as React.CSSProperties}
-                aria-label={`Go to chapter ${chapter.short}: ${chapter.label}`}
-                aria-current={selected ? 'location' : undefined}
-                onClick={() => jump(chapter.id)}
-              >
-                <span className="chapter-wheel-node-number">{chapter.short}</span>
-                <span className="chapter-wheel-node-label">{chapter.label}</span>
-              </button>
-            );
+          <div className="chapter-wheel-segment-ring" aria-hidden="true" />
+          <div className="chapter-wheel-center" aria-live="polite"><span>NOW VIEWING</span><strong>{CHAPTERS[active].label}</strong><small>CHAPTER {CHAPTERS[active].short}</small></div>
+          {WHEEL_ITEMS.map((chapter, index) => {
+            const selected = active === index;
+            return <button key={chapter.id} type="button" className={'chapter-wheel-node ' + (selected ? 'chapter-wheel-node-active' : '')} style={{ '--wheel-x': chapter.x + 'px', '--wheel-y': chapter.y + 'px' } as React.CSSProperties} aria-label={'Go to chapter ' + chapter.short + ': ' + chapter.label} aria-current={selected ? 'location' : undefined} onClick={() => jump(chapter.id)}><span className="chapter-wheel-node-number">{chapter.short}</span><span className="chapter-wheel-node-label">{chapter.label}</span></button>;
           })}
         </div>
-        <div className="chapter-wheel-footer"><span>SELECT A CHAPTER</span><span>{Math.round(progress * 100)}% SCROLLED</span></div>
+        <div className="chapter-wheel-footer"><span>SELECT A CHAPTER</span><span>SCROLL TO EXPLORE</span></div>
       </aside>
       {active === 0 && <button className="scroll-film-cue" type="button" onClick={() => jump('about')}><span>Scroll to explore</span><i /></button>}
     </>
