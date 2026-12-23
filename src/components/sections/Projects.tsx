@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { SectionHeader } from '../ui/SectionHeader';
 import { useScrollReveal } from '../../hooks/useScrollReveal';
-import { useIsTablet } from '../../hooks/useMediaQuery';
+import { useIsMobile, useIsTablet } from '../../hooks/useMediaQuery';
 import { projects } from '../../data/portfolio';
 import type { Project } from '../../types';
 
