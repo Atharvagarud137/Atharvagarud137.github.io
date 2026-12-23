@@ -5,7 +5,7 @@ const CHAPTERS = [
   { id: 'about', label: 'Profile', short: '02' },
   { id: 'experience', label: 'Experience', short: '03' },
   { id: 'skills', label: 'Toolkit', short: '04' },
-  { id: 'projects', label: 'Selected work', short: '05' },
+  { id: 'projects', label: 'Projects', short: '05' },
   { id: 'certifications', label: 'Credentials', short: '06' },
   { id: 'contact', label: 'Contact', short: '07' },
 ];
@@ -51,7 +51,9 @@ export const ScrollFilmUI: React.FC = () => {
 
   const wheelItems = CHAPTERS.map((chapter, index) => {
     const angle = (index - active) * (360 / CHAPTERS.length);
-    return { ...chapter, index, angle };
+    const radians = (angle * Math.PI) / 180;
+    const radius = 116;
+    return { ...chapter, index, x: Math.sin(radians) * radius, y: -Math.cos(radians) * radius };
   });
 
   return (
@@ -59,40 +61,35 @@ export const ScrollFilmUI: React.FC = () => {
       <div className="scroll-film-progress" aria-hidden="true"><span style={{ transform: `scaleX(${progress})` }} /></div>
       <aside className={`chapter-wheel ${visible ? 'chapter-wheel-visible' : ''}`} aria-label="Portfolio chapter navigation">
         <div className="chapter-wheel-heading">
-          <span>PORTFOLIO INDEX</span>
+          <span>PORTFOLIO / NAVIGATION</span>
           <strong>{CHAPTERS[active].short}<i>/</i>07</strong>
         </div>
         <div className="chapter-wheel-stage">
           <div className="chapter-wheel-orbit" aria-hidden="true" />
-          <div className="chapter-wheel-center">
+          <div className="chapter-wheel-center" aria-live="polite">
             <span>NOW VIEWING</span>
             <strong>{CHAPTERS[active].label}</strong>
-            <small>{CHAPTERS[active].short} / 07</small>
+            <small>{CHAPTERS[active].short} — 07</small>
           </div>
           {wheelItems.map((chapter) => {
-            const radians = (chapter.angle * Math.PI) / 180;
-            const radius = 91;
-            const x = Math.sin(radians) * radius;
-            const y = -Math.cos(radians) * radius;
             const selected = active === chapter.index;
             return (
               <button
                 key={chapter.id}
                 type="button"
                 className={`chapter-wheel-node ${selected ? 'chapter-wheel-node-active' : ''}`}
-                style={{ '--wheel-x': `${x}px`, '--wheel-y': `${y}px` } as React.CSSProperties}
+                style={{ '--wheel-x': `${chapter.x}px`, '--wheel-y': `${chapter.y}px` } as React.CSSProperties}
                 aria-label={`Go to chapter ${chapter.short}: ${chapter.label}`}
                 aria-current={selected ? 'location' : undefined}
                 onClick={() => jump(chapter.id)}
               >
                 <span className="chapter-wheel-node-number">{chapter.short}</span>
-                <span className="chapter-wheel-node-dot" />
                 <span className="chapter-wheel-node-label">{chapter.label}</span>
               </button>
             );
           })}
         </div>
-        <div className="chapter-wheel-footer"><span>SCROLL TO NAVIGATE</span><span>{Math.round(progress * 100)}%</span></div>
+        <div className="chapter-wheel-footer"><span>SELECT A CHAPTER</span><span>{Math.round(progress * 100)}% SCROLLED</span></div>
       </aside>
       {active === 0 && <button className="scroll-film-cue" type="button" onClick={() => jump('about')}><span>Scroll to explore</span><i /></button>}
     </>
