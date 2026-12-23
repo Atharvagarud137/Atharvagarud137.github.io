@@ -2,14 +2,13 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { SectionHeader } from '../ui/SectionHeader';
 import { useScrollReveal } from '../../hooks/useScrollReveal';
-import { useIsMobile, useIsTablet } from '../../hooks/useMediaQuery';
+import { useIsTablet } from '../../hooks/useMediaQuery';
 import { projects } from '../../data/portfolio';
 import type { Project } from '../../types';
 
 const ProjectCard: React.FC<{ project: Project; index: number }> = ({ project, index }) => {
   const [ref, visible] = useScrollReveal<HTMLDivElement>();
   const [hovered, setHovered] = useState(false);
-  const isMobile = useIsMobile();
 
   return (
     <motion.div
