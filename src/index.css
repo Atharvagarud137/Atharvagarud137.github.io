@@ -287,3 +287,12 @@ nav[style] a:hover{color:#00E5FF!important}
 @media(prefers-reduced-motion:reduce){
   .chapter-wheel-shell .chapter-wheel{transition:none!important}
 }
+
+
+/* Project card title contrast: titles are styled divs, not heading elements. */
+#projects [style*="color: var(--cream)"]{
+  color:#F2F7FF!important;
+}
+#projects [style*="font-family: var(--serif)"]{
+  color:#F2F7FF!important;
+}
