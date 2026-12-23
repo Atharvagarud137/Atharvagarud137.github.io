@@ -1,5 +1,4 @@
 import { Navbar } from './components/layout/Navbar'
-import { ScrollFilmUI } from './components/layout/ScrollFilmUI'
 import { Footer } from './components/layout/Footer'
 import { Hero } from './components/sections/Hero'
 import { About } from './components/sections/About'
@@ -14,7 +13,6 @@ function App() {
   return (
     <>
       <Navbar />
-      <ScrollFilmUI />
       <main>
         <Hero />
         <About />
