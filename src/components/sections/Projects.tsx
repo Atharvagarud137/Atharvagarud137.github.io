@@ -8,15 +8,8 @@ import type { Project } from '../../types';
 
 const ProjectCard: React.FC<{ project: Project; index: number }> = ({ project, index }) => {
   const [ref, visible] = useScrollReveal<HTMLDivElement>();
-  const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const [hovered, setHovered] = useState(false);
   const isMobile = useIsMobile();
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (isMobile) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    setTilt({ x: (e.clientX - rect.left) / rect.width - 0.5, y: (e.clientY - rect.top) / rect.height - 0.5 });
-  };
 
   return (
     <motion.div
@@ -27,14 +20,9 @@ const ProjectCard: React.FC<{ project: Project; index: number }> = ({ project, i
       style={{
         ...styles.card,
         borderColor: hovered ? 'var(--gold)' : 'rgba(245,242,235,0.1)',
-        transform: hovered && !isMobile
-          ? `translateY(-4px) rotateX(${-tilt.y * 5}deg) rotateY(${tilt.x * 5}deg)`
-          : 'none',
-        transformStyle: 'preserve-3d' as const,
       }}
-      onMouseMove={handleMouseMove}
       onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => { setHovered(false); setTilt({ x: 0, y: 0 }); }}
+      onMouseLeave={() => setHovered(false)}
     >
       <motion.div style={styles.bottomBar} animate={{ scaleX: hovered ? 1 : 0 }} transition={{ duration: 0.4 }} />
       <div style={styles.num}>{project.num}</div>
