@@ -212,3 +212,13 @@ nav[style] a:hover{color:#00E5FF!important}
 @media(max-width:900px) and (min-width:761px){.chapter-wheel-shell{width:330px;transform:translate3d(calc(100% - 38px),-50%,0)}.chapter-wheel-handle{left:-38px;width:38px}.chapter-wheel-stage{height:280px}.chapter-wheel-segment-ring{width:258px;height:258px}.chapter-wheel-node{width:84px;height:56px}.chapter-wheel-center{width:116px;height:116px}}
 @media(max-width:760px){.chapter-wheel-shell{display:none!important}.scroll-film-cue{right:1.25rem;bottom:1.25rem}}
 @media(prefers-reduced-motion:reduce){.chapter-wheel-shell{transition:none!important;transform:translate3d(calc(100% - 42px),-50%,0)}.chapter-wheel-shell:focus-within,.chapter-wheel-shell.chapter-wheel-pinned{transform:translate3d(0,-50%,0)}}
+
+
+/* Correct edge-handle placement: keep the handle flush with the viewport edge. */
+.chapter-wheel-shell{width:370px;right:0;transform:translate3d(calc(100% - 42px),-50%,0)}
+.chapter-wheel-handle{left:auto;right:0;top:50%;z-index:3;width:42px;height:112px;border-left:1px solid rgba(0,229,255,.42);border-right:0;border-radius:12px 0 0 12px}
+.chapter-wheel{width:calc(100% - 42px);margin-right:42px;border-right:1px solid rgba(0,229,255,.3);border-radius:20px}
+.chapter-wheel-shell:hover .chapter-wheel-handle,.chapter-wheel-shell:focus-within .chapter-wheel-handle,.chapter-wheel-shell.chapter-wheel-pinned .chapter-wheel-handle{background:linear-gradient(180deg,#123047,#091827)}
+@media(max-width:900px) and (min-width:761px){.chapter-wheel-shell{width:330px;transform:translate3d(calc(100% - 38px),-50%,0)}.chapter-wheel-handle{width:38px}.chapter-wheel{width:calc(100% - 38px);margin-right:38px}}
+@media(max-width:760px){.chapter-wheel-shell{display:none!important}}
+@media(prefers-reduced-motion:reduce){.chapter-wheel-shell{transition:none!important;transform:translate3d(calc(100% - 42px),-50%,0)}.chapter-wheel-shell:focus-within,.chapter-wheel-shell.chapter-wheel-pinned{transform:translate3d(0,-50%,0)}}
