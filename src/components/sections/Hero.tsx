@@ -171,7 +171,7 @@ const styles: Record<string, React.CSSProperties> = {
   photoFrame: { position: 'relative', maxWidth: '100%' },
   photoInner: { position: 'relative', zIndex: 1, width: '100%', height: '100%', background: 'var(--cream-dark)', overflow: 'hidden' },
   photo: { width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center top', display: 'block' },
-  statBadge: { position: 'absolute', background: 'var(--navy)', color: 'var(--cream)', zIndex: 2 },
+  statBadge: { position: 'absolute', background: '#101B2A', color: '#F2F7FF', border: '1px solid rgba(0,229,255,0.45)', boxShadow: '0 14px 36px rgba(0,0,0,0.38)', zIndex: 2 },
   statNum: { fontFamily: 'var(--serif)', fontSize: '2.2rem', fontWeight: 300, lineHeight: 1, color: 'var(--gold-light)' },
-  statLabel: { fontFamily: 'var(--mono)', fontSize: '0.6rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(245,242,235,0.75)', marginTop: '0.25rem' },
+  statLabel: { fontFamily: 'var(--mono)', fontSize: '0.6rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#C8D5E5', marginTop: '0.25rem' },
 };
